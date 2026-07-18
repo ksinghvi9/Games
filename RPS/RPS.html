@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPS Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        p {
+            font-size: 18px;
+        }
+        img{
+            width: 50px;
+            height: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rock Paper Scissors</h1>
+    <p>Choose your weapon:</p>
+    <button onclick="play('rock')" id="r"> <img src="img/1.png" alt="rock"> </button>
+    <button onclick="play('paper')" id="p"><img src="img/2.png" alt="paper"></button>
+    <button onclick="play('scissors')" id="s"><img src="img/3.png" alt="scissor"></button>
+    <p id="pC">playerChoice : choose</p>
+    <p id="cC">computerChoice : after player chooses</p>
+    <p id="w">Wins: 0 </p>
+    <p id="l">Loss: 0 </p>
+    <p id="t">Tie: 0 </p>
+
+
+    <script>
+        let win = 0;
+        let loss = 0;
+        let tie = 0;
+        function play(playerChoice){
+            document.querySelector('#pC').textContent = "playerChoice : " + playerChoice;
+            let choice = ['rock', 'paper', 'scissors'];
+            const computerChoice = choice[Math.floor(Math.random() * 3)]
+            document.querySelector('#cC').textContent = "computerChoice : " + computerChoice
+            if(playerChoice === computerChoice){
+                tie++    
+                document.querySelector('#t').textContent = "Tie: " + tie;
+            }
+            else{
+                if((playerChoice === 'rock' && computerChoice === 'scissors') || (playerChoice === 'paper' && computerChoice === 'rock') || (playerChoice === 'scissors' && computerChoice === 'paper')){
+                    win++
+                    document.querySelector('#w').textContent = "Wins: " + win;
+                }
+                else{
+                    loss++
+                    document.querySelector('#l').textContent = "Loss: " + loss;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
